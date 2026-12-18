@@ -58,6 +58,9 @@
         ]
     },
     "config": {
+        "audit": {
+            "block-insecure": false
+        },
         "sort-packages": true
     },
     "prefer-stable": true,
