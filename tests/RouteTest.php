@@ -4,6 +4,7 @@ namespace Orchestra\Testbench\BrowserKit\Tests;
 
 use Illuminate\Routing\Router;
 use Orchestra\Testbench\BrowserKit\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 use Workbench\App\Http\Controllers\Controller;
 
 class RouteTest extends TestCase
@@ -38,6 +39,7 @@ class RouteTest extends TestCase
     }
 
     /** @test */
+    #[Test]
     public function canSendRequest()
     {
         $crawler = $this->call('GET', 'hello');
@@ -50,6 +52,7 @@ class RouteTest extends TestCase
     }
 
     /** @test */
+    #[Test]
     public function canSendRequestViaNamedRoute()
     {
         $crawler = $this->route('GET', 'hi');
@@ -62,6 +65,7 @@ class RouteTest extends TestCase
     }
 
     /** @test */
+    #[Test]
     public function canSendRequestWithPrefix()
     {
         $crawler = $this->call('GET', 'boss/hello');
@@ -74,6 +78,7 @@ class RouteTest extends TestCase
     }
 
     /** @test */
+    #[Test]
     public function canSendRequestWithPrefixViaNamedRoute()
     {
         $crawler = $this->route('GET', 'boss.hi');
@@ -86,6 +91,7 @@ class RouteTest extends TestCase
     }
 
     /** @test */
+    #[Test]
     public function canSendRequestUsingActionHelper()
     {
         $crawler = $this->action('GET', sprintf('%s@index', Controller::class));
@@ -95,6 +101,7 @@ class RouteTest extends TestCase
     }
 
     /** @test */
+    #[Test]
     public function canSendRequestUsingCallHelper()
     {
         $crawler = $this->call('GET', 'foo');
@@ -104,6 +111,7 @@ class RouteTest extends TestCase
     }
 
     /** @test */
+    #[Test]
     public function canSendRequestUsingPostAndReturnJson()
     {
         $crawler = $this->post('foo', [
