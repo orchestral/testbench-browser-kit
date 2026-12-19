@@ -2,7 +2,6 @@
 
 namespace Orchestra\Testbench\BrowserKit\Contracts;
 
-use Illuminate\Http\Response;
 use Orchestra\Testbench\Contracts\TestCase as TestCaseContract;
 
 interface TestCase extends TestCaseContract
@@ -26,7 +25,7 @@ interface TestCase extends TestCaseContract
      * @param  array  $server
      * @param  string  $content
      * @param  bool  $changeHistory
-     * @return Response
+     * @return \Illuminate\Http\Response
      */
     public function action($method, $action, $wildcards = [], $parameters = [], $files = [], $server = [], $content = null, $changeHistory = true);
 
@@ -65,7 +64,7 @@ interface TestCase extends TestCaseContract
      * @param  array  $server
      * @param  string  $content
      * @param  bool  $changeHistory
-     * @return Response
+     * @return \Illuminate\Http\Response
      */
     public function route($method, $name, $routeParameters = [], $parameters = [], $files = [], $server = [], $content = null, $changeHistory = true);
 
@@ -139,7 +138,7 @@ interface TestCase extends TestCaseContract
      * @param  array  $server
      * @param  string  $content
      * @param  bool  $changeHistory
-     * @return Response
+     * @return \Illuminate\Http\Response
      */
     public function callSecure($method, $uri, $parameters = [], $files = [], $server = [], $content = null, $changeHistory = true);
 
