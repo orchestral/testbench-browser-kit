@@ -12,7 +12,7 @@ class RouteTest extends TestCase
     /**
      * Define routes setup.
      *
-     * @param  \Illuminate\Routing\Router  $router
+     * @param  Router  $router
      * @return void
      */
     protected function defineRoutes($router)
@@ -94,7 +94,7 @@ class RouteTest extends TestCase
     #[Test]
     public function canSendRequestUsingActionHelper()
     {
-        $crawler = $this->action('GET', sprintf('%s@index', Controller::class));
+        $crawler = $this->action('GET', \sprintf('%s@index', Controller::class));
 
         $this->assertResponseOk();
         $this->assertEquals('Controller@index', $crawler->getContent());

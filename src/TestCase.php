@@ -3,6 +3,7 @@
 namespace Orchestra\Testbench\BrowserKit;
 
 use Illuminate\Foundation\Testing;
+use Illuminate\Testing\TestResponse;
 use Laravel\BrowserKitTesting\Concerns as BrowserKitTesting;
 use Orchestra\Testbench\Concerns;
 use Orchestra\Testbench\Pest;
@@ -30,7 +31,7 @@ abstract class TestCase extends PHPUnit implements Contracts\TestCase
     /**
      * The latest test response (if any).
      *
-     * @var \Illuminate\Testing\TestResponse|null
+     * @var TestResponse|null
      */
     public static $latestResponse;
 
